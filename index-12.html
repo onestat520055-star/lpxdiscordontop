@@ -1,0 +1,1406 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LPX ON TOP</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: #0f172a;
+            color: #e2e8f0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            padding: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background: #1e293b;
+            padding: 20px;
+            border-radius: 24px;
+            border: 2px solid #a78bfa;
+            box-shadow: 0 0 40px rgba(167, 139, 250, 0.2);
+            position: relative;
+        }
+        .site-title {
+            text-align: center;
+            font-size: 28px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #a78bfa, #60a5fa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .site-title:hover {
+            transform: scale(1.02);
+        }
+        .site-sub {
+            text-align: center;
+            color: #94a3b8;
+            font-size: 13px;
+            border-bottom: 1px solid #334155;
+            padding-bottom: 12px;
+            margin-bottom: 15px;
+        }
+        .hamburger {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            cursor: pointer;
+            font-size: 28px;
+            color: #a78bfa;
+            z-index: 10;
+            background: #0f172a;
+            padding: 5px 12px;
+            border-radius: 8px;
+            border: 1px solid #334155;
+            transition: 0.3s;
+        }
+        .hamburger:hover {
+            background: #1e293b;
+            border-color: #a78bfa;
+        }
+        .menu-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.92);
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(6px);
+        }
+        .menu-overlay.active {
+            display: flex;
+        }
+        .menu-box {
+            background: #1e293b;
+            padding: 30px;
+            border-radius: 24px;
+            border: 2px solid #a78bfa;
+            max-width: 400px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 0 60px rgba(167, 139, 250, 0.3);
+        }
+        .menu-box h2 {
+            color: #a78bfa;
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+        .menu-box button {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 30px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            background: #334155;
+            color: #e2e8f0;
+        }
+        .menu-box button:hover {
+            transform: scale(1.03);
+        }
+        .menu-box .owner-btn {
+            background: #a78bfa;
+            color: #000;
+        }
+        .menu-box .owner-btn:hover {
+            background: #8b5cf6;
+        }
+        .menu-box .admin-btn {
+            background: #60a5fa;
+            color: #000;
+        }
+        .menu-box .admin-btn:hover {
+            background: #3b82f6;
+        }
+        .menu-close {
+            background: #ef4444 !important;
+            color: #fff !important;
+        }
+        .menu-close:hover {
+            background: #dc2626 !important;
+        }
+        #loginScreen {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            background: #0f172a;
+            border-radius: 16px;
+            border: 1px solid #a78bfa;
+        }
+        #loginScreen.active {
+            display: block;
+        }
+        #loginScreen h3 {
+            color: #a78bfa;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        #loginScreen input {
+            width: 100%;
+            padding: 14px;
+            border-radius: 30px;
+            border: 1px solid #334155;
+            background: #0f172a;
+            color: #fff;
+            font-size: 16px;
+            text-align: center;
+            outline: none;
+            transition: 0.3s;
+        }
+        #loginScreen input:focus {
+            border-color: #a78bfa;
+            box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.3);
+        }
+        #loginScreen .btn-row {
+            display: flex;
+            gap: 10px;
+            margin-top: 12px;
+        }
+        #loginScreen .btn-row button {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 30px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+        #loginScreen .btn-row .btn-login {
+            background: #22c55e;
+            color: #000;
+        }
+        #loginScreen .btn-row .btn-login:hover {
+            background: #16a34a;
+        }
+        #loginScreen .btn-row .btn-cancel {
+            background: #475569;
+            color: #fff;
+        }
+        #loginScreen .btn-row .btn-cancel:hover {
+            background: #334155;
+        }
+        #loginError {
+            color: #ef4444;
+            font-size: 14px;
+            margin-top: 10px;
+            text-align: center;
+        }
+        .btn {
+            background: #a78bfa;
+            color: #000;
+            border: none;
+            padding: 12px 18px;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: bold;
+            width: 100%;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+        .btn:hover {
+            background: #8b5cf6;
+            transform: scale(1.02);
+        }
+        .btn-success {
+            background: #22c55e;
+        }
+        .btn-success:hover {
+            background: #16a34a;
+        }
+        .btn-danger {
+            background: #ef4444;
+        }
+        .btn-danger:hover {
+            background: #dc2626;
+        }
+        .btn-sm {
+            width: auto;
+            padding: 8px 16px;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .panel {
+            display: none;
+            margin-top: 20px;
+            padding: 15px;
+            background: #0f172a;
+            border-radius: 16px;
+            border: 1px solid #a78bfa;
+        }
+        .panel.active {
+            display: block;
+        }
+        .panel h2 {
+            font-size: 22px;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        .panel h3 {
+            color: #a78bfa;
+            font-size: 18px;
+            margin: 15px 0 10px;
+        }
+        .panel label {
+            display: block;
+            font-weight: bold;
+            color: #cbd5e1;
+            font-size: 14px;
+            margin: 10px 0 5px;
+        }
+        .panel input,
+        .panel select,
+        .panel textarea {
+            width: 100%;
+            padding: 10px 15px;
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            color: #f1f5f9;
+            font-size: 14px;
+            outline: none;
+            font-family: inherit;
+        }
+        .panel input:focus,
+        .panel select:focus,
+        .panel textarea:focus {
+            border-color: #a78bfa;
+            box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.3);
+        }
+        .panel textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+        .panel .sub-panel {
+            background: #0f172a;
+            padding: 12px;
+            border-radius: 12px;
+            border: 1px solid #334155;
+            margin-top: 10px;
+        }
+        .panel .sub-panel.highlight {
+            border-color: #f59e0b;
+        }
+        .code-item {
+            background: #1e293b;
+            padding: 10px 15px;
+            border-radius: 12px;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .code-item .code-text {
+            font-family: monospace;
+            color: #a78bfa;
+            font-size: 15px;
+            font-weight: bold;
+        }
+        .code-item .code-status {
+            font-size: 13px;
+            color: #94a3b8;
+        }
+        .code-item .code-status.valid {
+            color: #4ade80;
+        }
+        .code-item .code-status.expired {
+            color: #ef4444;
+        }
+        .code-item .code-status.forever {
+            color: #f59e0b;
+        }
+        .map-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin: 10px 0;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        .map-grid::-webkit-scrollbar {
+            width: 5px;
+        }
+        .map-grid::-webkit-scrollbar-track {
+            background: #0f172a;
+            border-radius: 10px;
+        }
+        .map-grid::-webkit-scrollbar-thumb {
+            background: #a78bfa;
+            border-radius: 10px;
+        }
+        .map-card {
+            background: #1e293b;
+            border: 2px solid #334155;
+            border-radius: 12px;
+            padding: 10px;
+            text-align: center;
+            transition: 0.3s;
+        }
+        .map-card:hover {
+            border-color: #a78bfa;
+            transform: scale(1.02);
+        }
+        .map-card img {
+            max-width: 100%;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-top: 4px;
+        }
+        .map-card .map-name {
+            font-weight: bold;
+            font-size: 14px;
+            color: #e2e8f0;
+        }
+        .map-card .map-idea {
+            font-size: 12px;
+            color: #94a3b8;
+        }
+        .admin-item {
+            background: #1e293b;
+            padding: 10px 15px;
+            border-radius: 12px;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .admin-item .admin-name {
+            font-weight: bold;
+            color: #60a5fa;
+        }
+        .output-box {
+            background: #0b1120;
+            padding: 12px;
+            border-radius: 16px;
+            border: 1px solid #a78bfa;
+            margin-top: 10px;
+        }
+        .output-box pre {
+            background: #020617;
+            padding: 12px;
+            border-radius: 12px;
+            white-space: pre-wrap;
+            word-break: break-word;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            color: #4ade80;
+            max-height: 250px;
+            overflow-y: auto;
+            direction: ltr;
+            text-align: left;
+        }
+        .copy-btn {
+            background: #f59e0b;
+            color: #000;
+            border: none;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 13px;
+            margin-top: 8px;
+            width: 100%;
+        }
+        .copy-btn:hover {
+            background: #d97706;
+        }
+        #userContent .script-form label {
+            font-weight: bold;
+            color: #cbd5e1;
+            font-size: 14px;
+        }
+        #userContent .script-form input {
+            width: 100%;
+            padding: 12px;
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            color: #f1f5f9;
+            font-size: 15px;
+            outline: none;
+            margin: 5px 0 10px;
+        }
+        #userContent .script-form input:focus {
+            border-color: #a78bfa;
+            box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.3);
+        }
+        .hidden {
+            display: none !important;
+        }
+        .text-muted {
+            color: #94a3b8;
+            font-size: 13px;
+        }
+        .mt-10 {
+            margin-top: 10px;
+        }
+        .text-center {
+            text-align: center;
+        }
+        .flex-center {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .gap-8 {
+            gap: 8px;
+        }
+        .owner-color {
+            color: #f59e0b;
+        }
+        .admin-color {
+            color: #60a5fa;
+        }
+        .lpx-color {
+            color: #a78bfa;
+        }
+        @media (max-width: 500px) {
+            .container {
+                padding: 12px;
+            }
+            .site-title {
+                font-size: 22px;
+            }
+            .hamburger {
+                top: 10px;
+                left: 10px;
+                font-size: 22px;
+                padding: 3px 10px;
+            }
+            .map-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .menu-box {
+                padding: 20px;
+            }
+            .panel {
+                padding: 12px;
+            }
+            .code-item {
+                flex-direction: column;
+                align-items: stretch;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container" id="app">
+
+    <!-- ===== هامبرغر ===== -->
+    <div class="hamburger" onclick="toggleMenu()">☰</div>
+
+    <!-- ===== عنوان الموقع ===== -->
+    <div class="site-title" id="siteTitle">⚡ LPX ON TOP</div>
+    <div class="site-sub" id="siteSub">صنع سكربتات روبلوكس بكل احترافية</div>
+
+    <!-- ===== القائمة الجانبية ===== -->
+    <div class="menu-overlay" id="menuOverlay">
+        <div class="menu-box">
+            <h2>📋 القائمة</h2>
+            <button class="owner-btn" onclick="openOwnerLogin()">👑 تسجيل دخول كـ Owner</button>
+            <button class="admin-btn" onclick="openAdminLogin()">🔑 تسجيل دخول كـ أداري في LPX</button>
+            <button onclick="closeMenu()" class="menu-close">✕ إغلاق</button>
+        </div>
+    </div>
+
+    <!-- ===== شاشة الدخول ===== -->
+    <div id="loginScreen">
+        <h3 id="loginTitle">🔐 أدخل الكود</h3>
+        <input type="password" id="loginCodeInput" placeholder="أدخل الكود...">
+        <div class="btn-row">
+            <button class="btn-login" onclick="submitLogin()">🚪 دخول</button>
+            <button class="btn-cancel" onclick="closeLogin()">رجوع</button>
+        </div>
+        <div id="loginError"></div>
+    </div>
+
+    <!-- ===== المحتوى الرئيسي (للمستخدم العادي) ===== -->
+    <div id="userContent" class="active">
+        <div class="script-form">
+            <h3 style="color:#a78bfa; margin-bottom:10px;">⚙️ صنع سكربت</h3>
+            <label>📝 فكرة السكربت:</label>
+            <input type="text" id="userScriptIdea" placeholder="اكتب فكرة السكربت...">
+            <label>🗺️ اسم الماب:</label>
+            <input type="text" id="userScriptMap" placeholder="اسم الماب الذي تريد السكربت له...">
+            <button class="btn btn-success" onclick="generateUserScript()">⚡ إنشاء السكربت</button>
+            <div id="userScriptOutput" class="output-box hidden">
+                <pre id="userScriptText">// سيظهر السكربت هنا...</pre>
+                <button class="copy-btn" onclick="copyText('userScriptText')">📋 نسخ السكربت</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== لوحة المالك ===== -->
+    <div id="ownerPanel" class="panel">
+        <h2 class="owner-color">👑 لوحة المالك</h2>
+
+        <!-- إنشاء كود مالك جديد (للمالك الجذري فقط) -->
+        <div id="ownerCodeGenerator" class="sub-panel highlight">
+            <h3 class="owner-color">➕ إنشاء كود مالك جديد</h3>
+            <label>اختر المدة:</label>
+            <select id="ownerCodeDuration">
+                <option value="day">يوم</option>
+                <option value="2days">يومين</option>
+                <option value="5days">خمسة أيام</option>
+                <option value="6days">ستة أيام</option>
+                <option value="week">أسبوع</option>
+                <option value="2weeks">أسبوعين</option>
+                <option value="3months">ثلاثة أشهر</option>
+                <option value="5months">خمسة أشهر</option>
+                <option value="9months">تسعة أشهر</option>
+                <option value="forever">للأبد</option>
+            </select>
+            <button class="btn" onclick="generateOwnerCode()">🎲 إنشاء كود</button>
+            <div id="newOwnerCodeDisplay" style="margin-top:10px;font-size:18px;color:#a78bfa;font-weight:bold;"></div>
+        </div>
+
+        <!-- قائمة الأكواد المنشأة (تظهر للمالك الجذري فقط) -->
+        <div id="ownerCodeListPanel" class="sub-panel">
+            <h3 class="owner-color">📋 الأكواد المنشأة</h3>
+            <div id="ownerCodeList"></div>
+        </div>
+
+        <!-- تعديل اسم الموقع (للمالك الجذري فقط) -->
+        <div id="ownerTitleEditor" class="sub-panel">
+            <h3 class="owner-color">✏️ تعديل اسم الموقع</h3>
+            <label>الاسم الجديد:</label>
+            <input type="text" id="ownerSiteTitleInput" placeholder="الاسم الجديد">
+            <button class="btn btn-sm" onclick="updateSiteTitle()">تحديث الاسم</button>
+        </div>
+
+        <!-- أدوات المالك (للمالك الجذري والمالك العادي) -->
+        <div class="sub-panel">
+            <h3 class="owner-color">🔧 أدوات المالك</h3>
+
+            <button class="btn" onclick="ownerCreateScript()" style="margin-top:15px;">⚡ إنشاء سكربت قوي (Owner)</button>
+            <div id="ownerScriptOutput" class="output-box hidden">
+                <pre id="ownerScriptText">// سكربت Owner...</pre>
+                <button class="copy-btn" onclick="copyText('ownerScriptText')">📋 نسخ</button>
+            </div>
+
+            <button class="btn" onclick="ownerEncrypt()">🔐 تشفير سورس / سكربت</button>
+            <button class="btn" onclick="ownerDecrypt()">🔓 فك تشفير سورس / سكربت</button>
+            <div id="ownerCryptoOutput" class="output-box hidden">
+                <pre id="ownerCryptoText">// النتيجة...</pre>
+                <button class="copy-btn" onclick="copyText('ownerCryptoText')">📋 نسخ</button>
+            </div>
+
+            <button class="btn" onclick="ownerKickScript()">🚫 كود طرد للأبد (حماية من الطرد)</button>
+            <div id="ownerKickOutput" class="output-box hidden">
+                <pre id="ownerKickText">// كود الطرد...</pre>
+                <button class="copy-btn" onclick="copyText('ownerKickText')">📋 نسخ</button>
+            </div>
+        </div>
+
+        <!-- صنع مابات للمالك (للمالك الجذري والمالك العادي) -->
+        <div class="sub-panel">
+            <h3 class="owner-color">🗺️ صنع ماب جديد (Owner)</h3>
+            <label>اسم الماب:</label>
+            <input type="text" id="ownerMapName" placeholder="اسم الماب...">
+            <label>صورة الماب (رابط):</label>
+            <input type="text" id="ownerMapImage" placeholder="رابط الصورة...">
+            <label>فكرة الماب:</label>
+            <textarea id="ownerMapIdea" placeholder="اكتب فكرة الماب..."></textarea>
+            <button class="btn btn-success" onclick="ownerCreateMap()">➕ نشر الماب</button>
+            <div id="ownerMapResult" style="margin-top:10px;color:#4ade80;"></div>
+        </div>
+
+        <div class="sub-panel">
+            <h3 class="owner-color">📋 المابات المنشورة</h3>
+            <div id="ownerMapList"></div>
+        </div>
+
+        <button class="btn btn-danger" onclick="logoutOwner()" style="margin-top:15px;">🚪 تسجيل خروج</button>
+    </div>
+
+    <!-- ===== لوحة الأداري ===== -->
+    <div id="adminPanel" class="panel">
+        <h2 class="admin-color">🔑 لوحة الأداري</h2>
+
+        <!-- إنشاء كود أداري جديد (للأداري الأول فقط) -->
+        <div id="adminCodeGenerator" class="sub-panel highlight">
+            <h3 class="admin-color">➕ إنشاء كود أداري جديد</h3>
+            <label>اختر المدة:</label>
+            <select id="adminCodeDuration">
+                <option value="day">يوم</option>
+                <option value="2days">يومين</option>
+                <option value="5days">خمسة أيام</option>
+                <option value="6days">ستة أيام</option>
+                <option value="week">أسبوع</option>
+                <option value="2weeks">أسبوعين</option>
+                <option value="3months">ثلاثة أشهر</option>
+                <option value="5months">خمسة أشهر</option>
+                <option value="9months">تسعة أشهر</option>
+                <option value="forever">للأبد</option>
+            </select>
+            <button class="btn" onclick="generateAdminCode()">🎲 إنشاء كود أداري</button>
+            <div id="newAdminCodeDisplay" style="margin-top:10px;font-size:18px;color:#60a5fa;font-weight:bold;"></div>
+        </div>
+
+        <!-- قائمة الأكواد المنشأة (تظهر للأداري الأول فقط) -->
+        <div id="adminCodeListPanel" class="sub-panel">
+            <h3 class="admin-color">📋 أكواد الأداري المنشأة</h3>
+            <div id="adminCodeList"></div>
+        </div>
+
+        <div class="sub-panel">
+            <h3 class="admin-color">🗺️ صنع ماب جديد</h3>
+            <label>اسم الماب:</label>
+            <input type="text" id="adminMapName" placeholder="اسم الماب...">
+            <label>صورة الماب (رابط):</label>
+            <input type="text" id="adminMapImage" placeholder="رابط الصورة...">
+            <label>فكرة الماب:</label>
+            <textarea id="adminMapIdea" placeholder="اكتب فكرة الماب..."></textarea>
+            <button class="btn btn-success" onclick="adminCreateMap()">➕ نشر الماب</button>
+            <div id="adminMapResult" style="margin-top:10px;color:#4ade80;"></div>
+        </div>
+
+        <div class="sub-panel">
+            <h3 class="admin-color">📋 المابات المنشورة</h3>
+            <div id="adminMapList"></div>
+        </div>
+
+        <div class="sub-panel">
+            <h3 class="admin-color">👥 إدارة الأدمن في الماب</h3>
+            <label>اسم الشخص:</label>
+            <input type="text" id="adminPersonName" placeholder="اسم الشخص...">
+            <label>هل يمكنه إعطاء أدمن لناس آخرين؟</label>
+            <select id="adminCanGive">
+                <option value="yes">نعم</option>
+                <option value="no">لا</option>
+            </select>
+            <label>هل يظهر اسمه فوقه؟</label>
+            <select id="adminShowName">
+                <option value="yes">نعم</option>
+                <option value="no">لا</option>
+            </select>
+            <label>الاسم الذي سيظهر (إذا اختار نعم):</label>
+            <input type="text" id="adminDisplayName" placeholder="الاسم الظاهر...">
+            <button class="btn" onclick="adminAddAdmin()">➕ إضافة أدمن</button>
+            <div id="adminResult" style="margin-top:10px;color:#4ade80;"></div>
+        </div>
+
+        <div class="sub-panel">
+            <h3 class="admin-color">📋 قائمة الأدمن</h3>
+            <div id="adminList"></div>
+        </div>
+
+        <button class="btn btn-danger" onclick="logoutAdmin()" style="margin-top:15px;">🚪 تسجيل خروج</button>
+    </div>
+
+</div>
+
+<script>
+    // =====================================================================
+    //  قاعدة البيانات (LocalStorage)
+    // =====================================================================
+    const DB = {
+        get(key, def) {
+            try {
+                const data = localStorage.getItem('lpx_' + key);
+                return data ? JSON.parse(data) : def;
+            } catch {
+                return def;
+            }
+        },
+        set(key, val) {
+            localStorage.setItem('lpx_' + key, JSON.stringify(val));
+        },
+        remove(key) {
+            localStorage.removeItem('lpx_' + key);
+        }
+    };
+
+    // =====================================================================
+    //  الثوابت
+    // =====================================================================
+    const ROOT_OWNER_CODE = 'Admin373737';
+    const ADMIN_CODE = 'timlpx';
+
+    // =====================================================================
+    //  المتغيرات العامة
+    // =====================================================================
+    let currentUser = null; // 'root', 'owner', 'admin', null
+    let currentOwnerCodeData = null;
+    let currentAdminCodeData = null;
+    let ownerCodes = DB.get('ownerCodes', []);
+    let adminCodes = DB.get('adminCodes', []);
+    let maps = DB.get('maps', []);
+    let admins = DB.get('admins', []);
+    let siteTitle = DB.get('siteTitle', '⚡ LPX ON TOP');
+    let siteSub = DB.get('siteSub', 'صنع سكربتات روبلوكس بكل احترافية');
+
+    // =====================================================================
+    //  مفتاح تذكر الجلسة
+    // =====================================================================
+    const SESSION_KEY = 'lpx_session';
+
+    function saveSession(userType, data) {
+        const session = { userType, data, timestamp: new Date().getTime() };
+        DB.set('session', session);
+    }
+
+    function clearSession() {
+        DB.remove('session');
+    }
+
+    function getSession() {
+        return DB.get('session', null);
+    }
+
+    // =====================================================================
+    //  تهيئة الصفحة (مع استعادة الجلسة)
+    // =====================================================================
+    function init() {
+        document.getElementById('siteTitle').textContent = siteTitle;
+        document.getElementById('siteSub').textContent = siteSub;
+        document.getElementById('loginScreen').classList.remove('active');
+
+        const session = getSession();
+        if (session) {
+            const { userType, data } = session;
+            if (userType === 'root') {
+                currentUser = 'root';
+                currentOwnerCodeData = null;
+                showOwnerPanel();
+                return;
+            } else if (userType === 'owner') {
+                const found = ownerCodes.find(c => c.code === data.code);
+                if (found && (!found.expiry || new Date().getTime() <= found.expiry)) {
+                    currentUser = 'owner';
+                    currentOwnerCodeData = found;
+                    showOwnerPanel();
+                    return;
+                } else {
+                    clearSession();
+                }
+            } else if (userType === 'admin') {
+                if (data.isFirst) {
+                    currentUser = 'admin';
+                    currentAdminCodeData = { isFirst: true };
+                    showAdminPanel();
+                    return;
+                } else {
+                    const found = adminCodes.find(c => c.code === data.code);
+                    if (found && (!found.expiry || new Date().getTime() <= found.expiry)) {
+                        currentUser = 'admin';
+                        currentAdminCodeData = found;
+                        showAdminPanel();
+                        return;
+                    } else {
+                        clearSession();
+                    }
+                }
+            }
+        }
+
+        document.getElementById('userContent').classList.add('active');
+        document.getElementById('ownerPanel').classList.remove('active');
+        document.getElementById('adminPanel').classList.remove('active');
+        renderOwnerCodes();
+        renderAdminCodes();
+        renderAdminMaps();
+        renderAdmins();
+        renderOwnerMaps();
+    }
+
+    // =====================================================================
+    //  القائمة
+    // =====================================================================
+    function toggleMenu() {
+        document.getElementById('menuOverlay').classList.toggle('active');
+    }
+
+    function closeMenu() {
+        document.getElementById('menuOverlay').classList.remove('active');
+    }
+
+    // =====================================================================
+    //  شاشة الدخول
+    // =====================================================================
+    function openOwnerLogin() {
+        document.getElementById('loginTitle').textContent = '👑 أدخل كود المالك';
+        document.getElementById('loginCodeInput').dataset.type = 'owner';
+        document.getElementById('loginScreen').classList.add('active');
+        document.getElementById('loginError').textContent = '';
+        document.getElementById('loginCodeInput').value = '';
+        closeMenu();
+    }
+
+    function openAdminLogin() {
+        document.getElementById('loginTitle').textContent = '🔑 أدخل كود الأداري';
+        document.getElementById('loginCodeInput').dataset.type = 'admin';
+        document.getElementById('loginScreen').classList.add('active');
+        document.getElementById('loginError').textContent = '';
+        document.getElementById('loginCodeInput').value = '';
+        closeMenu();
+    }
+
+    function closeLogin() {
+        document.getElementById('loginScreen').classList.remove('active');
+        document.getElementById('loginError').textContent = '';
+    }
+
+    // =====================================================================
+    //  تسجيل الدخول
+    // =====================================================================
+    function submitLogin() {
+        const input = document.getElementById('loginCodeInput');
+        const code = input.value.trim();
+        const type = input.dataset.type;
+        const error = document.getElementById('loginError');
+
+        if (!code) {
+            error.textContent = '⚠️ الرجاء إدخال الكود.';
+            return;
+        }
+
+        if (type === 'owner') {
+            if (code === ROOT_OWNER_CODE) {
+                currentUser = 'root';
+                currentOwnerCodeData = null;
+                saveSession('root', {});
+                closeLogin();
+                showOwnerPanel();
+                return;
+            }
+            const found = ownerCodes.find(c => c.code === code);
+            if (found) {
+                if (found.expiry && new Date().getTime() > found.expiry) {
+                    error.textContent = '⛔ انتهت صلاحية هذا الكود.';
+                    return;
+                }
+                currentUser = 'owner';
+                currentOwnerCodeData = found;
+                saveSession('owner', { code: found.code });
+                closeLogin();
+                showOwnerPanel();
+                return;
+            }
+            error.textContent = '❌ كود مالك غير صحيح.';
+        } else if (type === 'admin') {
+            const firstAdmin = DB.get('firstAdminSet', false);
+            if (!firstAdmin && code === ADMIN_CODE) {
+                DB.set('firstAdminSet', true);
+                currentUser = 'admin';
+                currentAdminCodeData = { isFirst: true };
+                saveSession('admin', { isFirst: true });
+                closeLogin();
+                showAdminPanel();
+                return;
+            }
+            const found = adminCodes.find(c => c.code === code);
+            if (found) {
+                if (found.expiry && new Date().getTime() > found.expiry) {
+                    error.textContent = '⛔ انتهت صلاحية هذا الكود.';
+                    return;
+                }
+                currentUser = 'admin';
+                currentAdminCodeData = found;
+                saveSession('admin', { code: found.code });
+                closeLogin();
+                showAdminPanel();
+                return;
+            }
+            if (firstAdmin && code === ADMIN_CODE) {
+                error.textContent = '❌ هذا الكود مستخدم من قبل الشخص الأول.';
+                return;
+            }
+            error.textContent = '❌ كود أداري غير صحيح.';
+        } else {
+            error.textContent = '⚠️ نوع غير معروف.';
+        }
+    }
+
+    document.getElementById('loginCodeInput').addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') submitLogin();
+    });
+
+    // =====================================================================
+    //  عرض لوحة المالك
+    // =====================================================================
+    function showOwnerPanel() {
+        document.getElementById('userContent').classList.remove('active');
+        document.getElementById('adminPanel').classList.remove('active');
+        document.getElementById('ownerPanel').classList.add('active');
+
+        const generator = document.getElementById('ownerCodeGenerator');
+        const listPanel = document.getElementById('ownerCodeListPanel');
+        const titleEditor = document.getElementById('ownerTitleEditor');
+
+        if (currentUser === 'root') {
+            generator.style.display = 'block';
+            listPanel.style.display = 'block';
+            titleEditor.style.display = 'block';
+        } else {
+            generator.style.display = 'none';
+            listPanel.style.display = 'none';
+            titleEditor.style.display = 'none';
+        }
+
+        renderOwnerCodes();
+        renderOwnerMaps();
+        document.getElementById('ownerSiteTitleInput').value = siteTitle;
+    }
+
+    function logoutOwner() {
+        currentUser = null;
+        currentOwnerCodeData = null;
+        clearSession();
+        document.getElementById('ownerPanel').classList.remove('active');
+        document.getElementById('userContent').classList.add('active');
+    }
+
+    // =====================================================================
+    //  عرض لوحة الأداري
+    // =====================================================================
+    function showAdminPanel() {
+        document.getElementById('userContent').classList.remove('active');
+        document.getElementById('ownerPanel').classList.remove('active');
+        document.getElementById('adminPanel').classList.add('active');
+        const generator = document.getElementById('adminCodeGenerator');
+        const listPanel = document.getElementById('adminCodeListPanel');
+        const isFirstAdmin = currentAdminCodeData && currentAdminCodeData.isFirst === true;
+        if (isFirstAdmin) {
+            generator.style.display = 'block';
+            listPanel.style.display = 'block';
+        } else {
+            generator.style.display = 'none';
+            listPanel.style.display = 'none';
+        }
+        renderAdminCodes();
+        renderAdminMaps();
+        renderAdmins();
+    }
+
+    function logoutAdmin() {
+        currentUser = null;
+        currentAdminCodeData = null;
+        clearSession();
+        document.getElementById('adminPanel').classList.remove('active');
+        document.getElementById('userContent').classList.add('active');
+    }
+
+    // =====================================================================
+    //  وظائف المالك (Owner)
+    // =====================================================================
+
+    function generateOwnerCode() {
+        if (currentUser !== 'root') {
+            alert('⚠️ فقط المالك الجذري يمكنه إنشاء أكواد.');
+            return;
+        }
+        const duration = document.getElementById('ownerCodeDuration').value;
+        const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+        let code = 'OWN-';
+        for (let i = 0; i < 8; i++) code += chars.charAt(Math.floor(Math.random() * chars.length));
+        let expiry = null;
+        const now = new Date().getTime();
+        const durations = {
+            day: 86400000,
+            '2days': 172800000,
+            '5days': 432000000,
+            '6days': 518400000,
+            week: 604800000,
+            '2weeks': 1209600000,
+            '3months': 7776000000,
+            '5months': 12960000000,
+            '9months': 23328000000,
+            forever: null
+        };
+        if (durations[duration] !== null) {
+            expiry = now + durations[duration];
+        }
+        const newCode = { code, expiry, created: now };
+        ownerCodes.push(newCode);
+        DB.set('ownerCodes', ownerCodes);
+        document.getElementById('newOwnerCodeDisplay').textContent = '🎉 الكود الجديد: ' + code;
+        renderOwnerCodes();
+    }
+
+    function renderOwnerCodes() {
+        const container = document.getElementById('ownerCodeList');
+        if (ownerCodes.length === 0) {
+            container.innerHTML = '<p class="text-muted">لا توجد أكواد منشأة.</p>';
+            return;
+        }
+        const now = new Date().getTime();
+        container.innerHTML = ownerCodes.map(c => {
+            let statusText, statusClass;
+            if (c.expiry === null) {
+                statusText = '♾️ للأبد';
+                statusClass = 'forever';
+            } else if (now > c.expiry) {
+                statusText = '⛔ منتهي';
+                statusClass = 'expired';
+            } else {
+                const remaining = Math.ceil((c.expiry - now) / 86400000);
+                statusText = `✅ متبقي ${remaining} يوم`;
+                statusClass = 'valid';
+            }
+            return `<div class="code-item">
+                <span class="code-text">${c.code}</span>
+                <span class="code-status ${statusClass}">${statusText}</span>
+            </div>`;
+        }).join('');
+    }
+
+    function updateSiteTitle() {
+        if (currentUser !== 'root') {
+            alert('⚠️ فقط المالك الجذري يمكنه تعديل اسم الموقع.');
+            return;
+        }
+        const newTitle = document.getElementById('ownerSiteTitleInput').value.trim();
+        if (!newTitle) { alert('⚠️ أدخل اسماً صالحاً.'); return; }
+        siteTitle = newTitle;
+        DB.set('siteTitle', siteTitle);
+        document.getElementById('siteTitle').textContent = siteTitle;
+        alert('✅ تم تحديث اسم الموقع!');
+    }
+
+    // =====================================================================
+    //  باقي دوال المالك
+    // =====================================================================
+
+    function ownerCreateScript() {
+        const idea = prompt('💡 أدخل فكرة السكربت القوي:');
+        if (!idea) return;
+        const script = `
+-- ============================================
+-- 🚀 سكربت قوي للمالك (LPX ON TOP)
+-- الفكرة: ${idea}
+-- ============================================
+
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local UserInputService = game:GetService("UserInputService")
+local player = Players.LocalPlayer
+
+print("🔥 Owner Script Activated!")
+print("💡 Idea: ${idea}")
+
+local function antiKick()
+    game:GetService("TeleportService"):TeleportToPlaceInstance(
+        game.PlaceId,
+        game.JobId,
+        player
+    )
+    print("🛡️ Anti-Kick Active!")
+end
+
+game:GetService("RunService").Stepped:Connect(function()
+    if not player.Parent then antiKick() end
+end)
+
+UserInputService.InputBegan:Connect(function(input)
+    if input.KeyCode == Enum.KeyCode.X then
+        print("💥 Owner Power!")
+    end
+end)
+
+print("✅ تم تحميل السكربت بنجاح!")
+`;
+        document.getElementById('ownerScriptText').textContent = script;
+        document.getElementById('ownerScriptOutput').classList.remove('hidden');
+    }
+
+    function ownerEncrypt() {
+        const text = prompt('🔐 أدخل النص أو السورس لتشفيره:');
+        if (!text) return;
+        try {
+            const encrypted = btoa(unescape(encodeURIComponent(text)));
+            document.getElementById('ownerCryptoText').textContent = encrypted;
+            document.getElementById('ownerCryptoOutput').classList.remove('hidden');
+        } catch (e) {
+            alert('❌ خطأ في التشفير.');
+        }
+    }
+
+    function ownerDecrypt() {
+        const text = prompt('🔓 أدخل النص المشفر:');
+        if (!text) return;
+        try {
+            const decrypted = decodeURIComponent(escape(atob(text)));
+            document.getElementById('ownerCryptoText').textContent = decrypted;
+            document.getElementById('ownerCryptoOutput').classList.remove('hidden');
+        } catch (e) {
+            document.getElementById('ownerCryptoText').textContent = '❌ خطأ: النص ليس مشفراً بشكل صحيح.';
+            document.getElementById('ownerCryptoOutput').classList.remove('hidden');
+        }
+    }
+
+    function ownerKickScript() {
+        const script = `
+-- ============================================
+-- 🚫 كود حماية من الطرد للأبد (LPX ON TOP)
+-- ============================================
+
+local Players = game:GetService("Players")
+local TeleportService = game:GetService("TeleportService")
+local RunService = game:GetService("RunService")
+local player = Players.LocalPlayer
+
+local function antiKick()
+    TeleportService:TeleportToPlaceInstance(
+        game.PlaceId,
+        game.JobId,
+        player
+    )
+    print("🛡️ Anti-Kick: Teleported back!")
+end
+
+RunService.Stepped:Connect(function()
+    if not player.Parent then antiKick() end
+end)
+
+game:GetService("PlayerService"):GetPlayerRemoved(player):Connect(function()
+    antiKick()
+end)
+
+print("✅ تم تفعيل حماية الطرد للأبد!")
+`;
+        document.getElementById('ownerKickText').textContent = script;
+        document.getElementById('ownerKickOutput').classList.remove('hidden');
+    }
+
+    // =====================================================================
+    //  صنع مابات للمالك (للمالك الجذري والمالك العادي)
+    // =====================================================================
+    function ownerCreateMap() {
+        const name = document.getElementById('ownerMapName').value.trim();
+        const image = document.getElementById('ownerMapImage').value.trim();
+        const idea = document.getElementById('ownerMapIdea').value.trim();
+        if (!name) { alert('⚠️ أدخل اسم الماب.'); return; }
+        const newMap = {
+            name,
+            image: image || 'https://via.placeholder.com/100x60/1e293b/f59e0b?text=LPX',
+            idea: idea || 'لا توجد فكرة.',
+            created: new Date().getTime()
+        };
+        maps.push(newMap);
+        DB.set('maps', maps);
+        document.getElementById('ownerMapResult').textContent = '✅ تم نشر الماب: ' + name;
+        document.getElementById('ownerMapName').value = '';
+        document.getElementById('ownerMapImage').value = '';
+        document.getElementById('ownerMapIdea').value = '';
+        renderOwnerMaps();
+        renderAdminMaps();
+    }
+
+    function renderOwnerMaps() {
+        const container = document.getElementById('ownerMapList');
+        if (maps.length === 0) {
+            container.innerHTML = '<p class="text-muted">لا توجد مابات منشورة.</p>';
+            return;
+        }
+        container.innerHTML = maps.map(m =>
+            `<div class="map-card">
+                <div class="map-name">${m.name}</div>
+                <img src="${m.image}" alt="${m.name}">
+                <div class="map-idea">${m.idea}</div>
+            </div>`
+        ).join('');
+    }
+
+    // =====================================================================
+    //  وظائف الأداري (Admin)
+    // =====================================================================
+
+    function generateAdminCode() {
+        const isFirstAdmin = currentAdminCodeData && currentAdminCodeData.isFirst === true;
+        if (!isFirstAdmin) {
+            alert('⚠️ فقط الأداري الأول يمكنه إنشاء أكواد أداري.');
+            return;
+        }
+        const duration = document.getElementById('adminCodeDuration').value;
+        const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+        let code = 'ADM-';
+        for (let i = 0; i < 8; i++) code += chars.charAt(Math.floor(Math.random() * chars.length));
+        let expiry = null;
+        const now = new Date().getTime();
+        const durations = {
+            day: 86400000,
+            '2days': 172800000,
+            '5days': 432000000,
+            '6days': 518400000,
+            week: 604800000,
+            '2weeks': 1209600000,
+            '3months': 7776000000,
+            '5months': 12960000000,
+            '9months': 23328000000,
+            forever: null
+        };
+        if (durations[duration] !== null) {
+            expiry = now + durations[duration];
+        }
+        const newCode = { code, expiry, created: now };
+        adminCodes.push(newCode);
+        DB.set('adminCodes', adminCodes);
+        document.getElementById('newAdminCodeDisplay').textContent = '🎉 كود الأداري الجديد: ' + code;
+        renderAdminCodes();
+    }
+
+    function renderAdminCodes() {
+        const container = document.getElementById('adminCodeList');
+        if (adminCodes.length === 0) {
+            container.innerHTML = '<p class="text-muted">لا توجد أكواد أداري منشأة.</p>';
+            return;
+        }
+        const now = new Date().getTime();
+        container.innerHTML = adminCodes.map(c => {
+            let statusText, statusClass;
+            if (c.expiry === null) {
+                statusText = '♾️ للأبد';
+                statusClass = 'forever';
+            } else if (now > c.expiry) {
+                statusText = '⛔ منتهي';
+                statusClass = 'expired';
+            } else {
+                const remaining = Math.ceil((c.expiry - now) / 86400000);
+                statusText = `✅ متبقي ${remaining} يوم`;
+                statusClass = 'valid';
+            }
+            return `<div class="code-item">
+                <span class="code-text">${c.code}</span>
+                <span class="code-status ${statusClass}">${statusText}</span>
+            </div>`;
+        }).join('');
+    }
+
+    function adminCreateMap() {
+        const name = document.getElementById('adminMapName').value.trim();
+        const image = document.getElementById('adminMapImage').value.trim();
+        const idea = document.getElementById('adminMapIdea').value.trim();
+        if (!name) { alert('⚠️ أدخل اسم الماب.'); return; }
+        const newMap = {
+            name,
+            image: image || 'https://via.placeholder.com/100x60/1e293b/60a5fa?text=LPX',
+            idea: idea || 'لا توجد فكرة.',
+            created: new Date().getTime()
+        };
+        maps.push(newMap);
+        DB.set('maps', maps);
+        document.getElementById('adminMapResult').textContent = '✅ تم نشر الماب: ' + name;
+        document.getElementById('adminMapName').value = '';
+        document.getElementById('adminMapImage').value = '';
+        document.getElementById('adminMapIdea').value = '';
+        renderAdminMaps();
+        renderOwnerMaps();
+    }
+
+    function renderAdminMaps() {
+        const container = document.getElementById('adminMapList');
+        if (maps.length === 0) {
+            container.innerHTML = '<p class="text-muted">لا توجد مابات منشورة.</p>';
+            return;
+        }
+        container.innerHTML = maps.map(m =>
+            `<div class="map-card">
+                <div class="map-name">${m.name}</div>
+                <img src="${m.image}" alt="${m.name}">
+                <div class="map-idea">${m.idea}</div>
+            </div>`
+        ).join('');
+    }
+
+    function adminAddAdmin() {
+        const name = document.getElementById('adminPersonName').value.trim();
+        const canGive = document.getElementById('adminCanGive').value === 'yes';
+        const showName = document.getElementById('adminShowName').value === 'yes';
+        const displayName = document.getElementById('adminDisplayName').value.trim() || name;
+        if (!name) { alert('⚠️ أدخل اسم الشخص.'); return; }
+        const newAdmin = { name, canGive, showName, displayName };
+        admins.push(newAdmin);
+        DB.set('admins', admins);
+        document.getElementById('adminResult').textContent = '✅ تم إضافة أدمن: ' + name;
+        document.getElementById('adminPersonName').value = '';
+        document.getElementById('adminDisplayName').value = '';
+        renderAdmins();
+    }
+
+    function renderAdmins() {
+        const container = document.getElementById('adminList');
+        if (admins.length === 0) {
+            container.innerHTML = '<p class="text-muted">لا يوجد أدمن.</p>';
+            return;
+        }
+        container.innerHTML = admins.map(a =>
+            `<div class="admin-item">
+                <span class="admin-name">${a.name}</span>
+                <span style="font-size:12px;color:#94a3b8;">
+                    ${a.canGive ? '✅ يعطي أدمن' : '❌ لا يعطي أدمن'} |
+                    ${a.showName ? '👁️ يظهر اسمه: ' + a.displayName : '👁️ لا يظهر'}
+                </span>
+            </div>`
+        ).join('');
+    }
+
+    // =====================================================================
+    //  وظائف المستخدم العادي
+    // =====================================================================
+    function generateUserScript() {
+        const idea = document.getElementById('userScriptIdea').value.trim();
+        const mapName = document.getElementById('userScriptMap').value.trim();
+        if (!idea) { alert('⚠️ أدخل فكرة السكربت.'); return; }
+        if (!mapName) { alert('⚠️ أدخل اسم الماب.'); return; }
+        const script = `
+-- ============================================
+-- 🎮 سكربت لماب: ${mapName}
+-- الفكرة: ${idea}
+-- تم التوليد بواسطة LPX ON TOP
+-- ============================================
+
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local UserInputService = game:GetService("UserInputService")
+
+local player = Players.LocalPlayer
+local character = player.Character or player.CharacterAdded:Wait()
+local humanoid = character:WaitForChild("Humanoid")
+
+print("✅ Script loaded for: ${mapName}")
+print("💡 Idea: ${idea}")
+
+UserInputService.InputBegan:Connect(function(input)
+    if input.KeyCode == Enum.KeyCode.E then
+        print("🚀 تم تنفيذ الإجراء!")
+    end
+end)
+
+print("✅ تم تحميل السكربت بنجاح!")
+`;
+        document.getElementById('userScriptText').textContent = script;
+        document.getElementById('userScriptOutput').c
